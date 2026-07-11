@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos Cadastrados</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Cadastro de Eventos</h1>
+      <nav>
+        <a href="index.html">Cadastrar</a>
+        <a href="eventos.html">Eventos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2>Eventos cadastrados</h2>
+    <div id="lista-eventos" class="event-list"></div>
+  </main>
+
+  <script src="js/eventos.js"></script>
+  <script>
+    const lista = document.getElementById("lista-eventos");
+
+    function render() {
+      const eventos = getEventos().sort((a, b) => (a.data || "").localeCompare(b.data || ""));
+
+      if (eventos.length === 0) {
+        lista.innerHTML = '<p class="empty-state">Nenhum evento cadastrado ainda. <a href="index.html">Cadastre o primeiro!</a></p>';
+        return;
+      }
+
+      lista.innerHTML = eventos
+        .map(
+          (evento) => `
+        <div class="event-item" data-id="${escapeHtml(evento.id)}">
+          <div>
+            <span class="badge">${escapeHtml(evento.categoria)}</span>
+            <h3>${escapeHtml(evento.nome)}</h3>
+            <p class="event-meta">${escapeHtml(formatarData(evento.data, evento.hora))} · ${escapeHtml(evento.local)}</p>
+            ${evento.descricao ? `<p class="event-desc">${escapeHtml(evento.descricao)}</p>` : ""}
+          </div>
+          <button class="btn-danger" data-remover="${escapeHtml(evento.id)}">Remover</button>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    lista.addEventListener("click", (event) => {
+      const id = event.target.dataset.remover;
+      if (!id) return;
+      removerEvento(id);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
