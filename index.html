@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Eventos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Cadastro de Eventos</h1>
+      <nav>
+        <a href="index.html">Cadastrar</a>
+        <a href="eventos.html">Eventos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Novo evento</h2>
+      <form id="form-evento" novalidate>
+        <div class="field">
+          <label for="nome">Nome do evento</label>
+          <input type="text" id="nome" name="nome" required maxlength="120" />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="data">Data</label>
+            <input type="date" id="data" name="data" required />
+          </div>
+          <div class="field">
+            <label for="hora">Hora <span class="hint">(opcional)</span></label>
+            <input type="time" id="hora" name="hora" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="local">Local</label>
+          <input type="text" id="local" name="local" required maxlength="150" />
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria" required>
+            <option value="" disabled selected>Selecione...</option>
+            <option value="Palestra">Palestra</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Show">Show</option>
+            <option value="Esportivo">Esportivo</option>
+            <option value="Corporativo">Corporativo</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="descricao">Descrição <span class="hint">(opcional)</span></label>
+          <textarea id="descricao" name="descricao" rows="4" maxlength="500"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Cadastrar evento</button>
+        <div id="feedback" class="feedback success">Evento cadastrado com sucesso!</div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/eventos.js"></script>
+  <script>
+    const form = document.getElementById("form-evento");
+    const feedback = document.getElementById("feedback");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      adicionarEvento({
+        nome: form.nome.value.trim(),
+        data: form.data.value,
+        hora: form.hora.value,
+        local: form.local.value.trim(),
+        categoria: form.categoria.value,
+        descricao: form.descricao.value.trim(),
+      });
+
+      form.reset();
+      feedback.classList.add("show");
+      setTimeout(() => feedback.classList.remove("show"), 3000);
+    });
+  </script>
+</body>
+</html>
